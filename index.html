@@ -10,10 +10,10 @@
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>
-Pi.init({ version: "2.0", sandbox: false });
+Pi.init({ version: "2.0", sandbox: true });
 // 这里把双引号里面换成你的Client ID
 const clientId = "sBqnKxllIQeBufPvbhhhPwMLq8jpEgt2IRsMFvTek2w";
-const redirectUri = "https://wzl1965.github.io/pi-hack/callback.html";
+const redirectUri = "https://pi-hack.github.io/pi-hack/callback.html";
 
 document.getElementById("loginBtn").onclick = async () => {
   const authResult = await Pi.authenticate(["username", "payments"], redirectUri);
