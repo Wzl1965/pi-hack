@@ -29,6 +29,7 @@ document.getElementById("loginBtn").onclick = async () => {
     "uid：" + auth.user.uid +
   " | username：" + auth.user.username +
   " | token：" + (auth.accessToken ? "已取得" : "没有");
+    localStorage.setItem("pulsenode_auth", JSON.stringify(auth));
   } catch (error) {
     console.log("登录失败：", error);
     document.getElementById("status").textContent = "登录失败，请查看控制台";
