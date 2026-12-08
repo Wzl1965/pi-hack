@@ -1,23 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>PiPulse Node</title>
+<title>PulseNode</title>
 </head>
 <body>
-<h1>PiPulse 节点项目</h1>
+<h1>PulseNode 节点项目</h1>
 <button id="loginBtn">Pi Sign-In 登录</button>
+<p id="status">尚未登录</p >
 
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>
 Pi.init({ version: "2.0", sandbox: true });
-// 这里把双引号里面换成你的Client ID
-const clientId = "sBqnKxllIQeBufPvbhhhPwMLq8jpEgt2IRsMFvTek2w";
-const redirectUri = "https://wzl1965.github.io/pi-hack/callback.html";
+
+function onIncompletePaymentFound(payment) {
+  console.log("未完成支付：", payment);
+}
 
 document.getElementById("loginBtn").onclick = async () => {
-  const authResult = await Pi.authenticate(["username", "payments"], redirectUri);
-  console.log(authResult);
+  try {
+    const auth = await Pi.authenticate(
+      ["username"],
+      onIncompletePaymentFound
+    );
+
+    console.log("登录结果：", auth);
+    document.getElementById("status").textContent =
+      "取得登录结果，用户名：" + auth.user.username;
+  } catch (error) {
+    console.log("登录失败：", error);
+    document.getElementById("status").textContent = "登录失败，请查看控制台";
+  }
 };
 </script>
 </body>
