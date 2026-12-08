@@ -12,6 +12,14 @@
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>
 Pi.init({ version: "2.0", sandbox: true });
+  const saved = localStorage.getItem("pulsenode_auth");
+if (saved) {
+  const auth = JSON.parse(saved);
+  document.getElementById("status").textContent =
+    "uid：" + auth.user.uid +
+    " | username：" + auth.user.username +
+    " | token：" + (auth.accessToken ? "已取得" : "没有");
+}
 
 function onIncompletePaymentFound(payment) {
   console.log("未完成支付：", payment);
