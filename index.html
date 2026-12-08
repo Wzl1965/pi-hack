@@ -25,8 +25,10 @@ document.getElementById("loginBtn").onclick = async () => {
     );
 
     console.log("登录结果：", auth);
-    document.getElementById("status").textContent =
-      "取得登录结果，用户名：" + auth.user.username;
+   document.getElementById("status").textContent =
+    "uid：" + auth.user.uid +
+  " | username：" + auth.user.username +
+  " | token：" + (auth.accessToken ? "已取得" : "没有");
   } catch (error) {
     console.log("登录失败：", error);
     document.getElementById("status").textContent = "登录失败，请查看控制台";
