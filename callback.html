@@ -1,4 +1,4 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -6,6 +6,14 @@
 </head>
 <body>
 <h2>登录回调成功</h2>
-<p>参数已经收到</p >
+<p>参数已经收到，3秒后自动返回应用...</p >
+<script>
+const params = new URLSearchParams(window.location.search);
+const query = params.toString();
+const target = "https://app.pulsenode.vip/" + (query ? "?" + query : "");
+setTimeout(function() {
+  window.location.replace(target);
+}, 3000);
+</script>
 </body>
 </html>
